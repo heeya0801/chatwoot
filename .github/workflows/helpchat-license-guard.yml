@@ -1,0 +1,16 @@
+name: HelpChat License Guard
+
+on:
+  pull_request:
+  push:
+    branches:
+      - helpchat-core-only
+
+jobs:
+  license-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure enterprise code is absent
+        run: bin/helpchat-license-guard
+

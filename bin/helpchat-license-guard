@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if git ls-files --error-unmatch enterprise >/dev/null 2>&1; then
+  echo "Forbidden: enterprise/ files are tracked in this branch." >&2
+  exit 1
+fi
+
+if [ -d enterprise ]; then
+  echo "Forbidden: enterprise/ directory exists in the working tree." >&2
+  exit 1
+fi
+
+echo "HelpChat license guard passed: enterprise/ is absent."
+
