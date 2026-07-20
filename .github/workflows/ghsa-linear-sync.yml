@@ -1,8 +1,9 @@
 name: Sync GHSA advisories to Linear
 
 on:
-  schedule:
-    - cron: '0 4 * * *'  # daily at 09:30 IST
+  # This workflow syncs Chatwoot upstream GHSA triage into Chatwoot's Linear
+  # workspace. HelpChat's fork does not own those secrets or that Linear board,
+  # so keep it manual-only here to avoid daily fork failures.
   workflow_dispatch: {}
 
 permissions:
